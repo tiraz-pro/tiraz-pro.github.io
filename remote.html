@@ -469,6 +469,9 @@ body.nav-lock{overflow:hidden}
 .tr-item{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 13px;font-size:12.5px;color:var(--mut)}
 @media(max-width:900px){.tr-stages{grid-template-columns:repeat(3,1fr);gap:20px}.tr-map:before{display:none}.tr-kpis{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.tr-pane{padding:16px}.tr-stages{grid-template-columns:repeat(2,1fr)}.tr-shots{grid-template-columns:1fr 1fr}.tr-opts{grid-template-columns:1fr}.tr-band{flex-wrap:wrap}.tr-band .p{flex:1 0 100%;order:9}.tr-tbl th,.tr-tbl td{padding:9px 8px;font-size:12px}}
+/* وسم «صورة توضيحية» لصور الموقع المولّدة لحد ما تتبدل بصور تنفيذ حقيقية */
+.ph::after,.vc::after{content:"صورة توضيحية";position:absolute;top:5px;inset-inline-end:5px;z-index:2;font-family:'Tajawal',sans-serif;font-size:9.5px;font-weight:700;line-height:1;padding:3px 7px;border-radius:4px;background:rgba(8,9,10,.78);color:#E4D2A8;pointer-events:none}
+.vc::after{top:12px;inset-inline-end:12px;font-size:10.5px;padding:5px 9px}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
