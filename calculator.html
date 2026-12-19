@@ -466,7 +466,7 @@ $('submitM').onclick = async () => {
     selections:k.picked.map(i=>({category:i.catTitle,item:i.name,option:i.opts[state.sel[i.id]].n,
                                  rate:i.opts[state.sel[i.id]].r, total:Math.round(i.opts[state.sel[i.id]].r*k.a)})),
     url:location.href, ts:new Date().toISOString()};
-  const TIRAZ_EP = 'https://script.google.com/macros/s/AKfycbzs4oW2RZy0h1l1BvgzMgzjCZmbDuH9Y0em0S_HPQ4mvs7RHt2ELNRn1oRbBApziwub/exec';
+  const TIRAZ_EP = 'https://script.google.com/macros/s/AKfycbz7JPS-ORAdT6NRn3fAoqO_FoBED1smRaWedjaMSRz9Ewg3vuky12hFiBl4rTgtJLUUrg/exec';
 const _btn = $('submitM'), _txt = _btn.textContent;
 _btn.disabled = true; _btn.textContent = 'جاري الإرسال…';
 try {
