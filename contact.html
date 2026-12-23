@@ -117,7 +117,7 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid
 .kl select{max-width:60%}
 .kf select,.kf input,.kf textarea,.kl select{min-height:50px;padding:0 16px;border-radius:12px;border:1px solid rgba(233,214,174,.22);background:#14110e;color:var(--tx);font:500 16px var(--sans)}
 .kl select{min-height:46px;font-size:15px;color:var(--gold-hi)}
-.kd{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:18px 0}
+.kd{display:flex;gap:8px;margin:18px 0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.kd::-webkit-scrollbar{display:none}.kd button{flex:0 0 calc((100% - 56px) / 8);scroll-snap-align:start}
 .kd button{min-height:86px;padding:8px 2px;border-radius:14px;border:1.5px solid rgba(233,214,174,.13);background:none;cursor:pointer;transition:border-color .3s,background .3s}
 .kd button:hover{border-color:var(--gold)}
 .kd small{display:block;font-size:13px;color:#b5ada1;white-space:nowrap}
@@ -136,6 +136,13 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid
 .ks button{min-height:80px;padding:10px 12px;border-radius:14px;border:1.5px solid rgba(233,214,174,.16);background:#14110e;cursor:pointer;text-align:start;transition:border-color .3s,background .3s}
 .ks button:hover{border-color:var(--gold)}
 .ks .on{border-color:var(--gold-hi);background:#2a2114}
+.ks .bk{opacity:.42;cursor:not-allowed;background:none;border-style:dashed}.ks .bk:hover{border-color:rgba(233,214,174,.16)}
+.kd .full{opacity:.45}.k-st{grid-column:1/-1;margin:0;padding:18px;border:1px dashed rgba(233,214,174,.2);border-radius:14px;color:#cfc6b8;line-height:1.8}.k-st a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:4px;margin-inline-start:6px}
+.k-sm{line-height:1.9}.k-sm button{margin:6px 0 0 6px;padding:8px 12px;border-radius:10px;border:1px solid var(--gold);background:none;color:var(--gold-hi);cursor:pointer;font:inherit}
+.kf-e a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:4px}
+.hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
+.consent{position:fixed;inset-inline:12px;bottom:12px;z-index:60;max-width:520px;margin:0 auto;padding:16px;border-radius:18px;border:1px solid rgba(233,214,174,.18);background:rgba(20,18,16,.96);backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.6);font-size:13px;line-height:1.7;color:#cfc6b8}
+.consent[hidden]{display:none}.consent .row{display:flex;gap:8px;margin-top:12px}.consent button{flex:1;min-height:44px;border-radius:12px;font:600 14px/1 inherit;cursor:pointer}.consent .yes{background:var(--gold);color:#0A0908;border:0}.consent .no{border:1px solid rgba(233,214,174,.25);background:none;color:inherit}
 .ks b{display:flex;justify-content:space-between;align-items:center;font:600 19px/1.5 var(--kufi);white-space:nowrap}
 .ks .on b{color:var(--gold-hi)}
 .ks svg{width:17px;height:17px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round}
@@ -269,15 +276,17 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid
       <p class="kh-n">دي مواعيدنا الرسمية، من السبت للخميس. فرق التوقيت صعب عليك؟ <a id="askTime" href="https://wa.me/201214503036" target="_blank" rel="noopener">اقترح ميعاد يناسبك</a></p>
     </div>
     <div class="kf">
+      <div class="kf-e k-sm" id="slotMsg" role="alert" hidden></div>
       <div class="kf-w" id="when" aria-live="polite"></div>
       <div class="kx" id="ctx" hidden></div>
       <div class="kf-2">
         <div class="fld" id="fName"><label for="iName">الاسم</label><input type="text" id="iName" autocomplete="name"><div class="msg">اكتب اسمك من فضلك</div></div>
         <div class="fld" id="fPhone"><label for="iPhone">رقم الواتساب</label><input type="tel" id="iPhone" dir="ltr" placeholder="+966 5X XXX XXXX" autocomplete="tel"><div class="msg">راجع الرقم وكود الدولة</div></div>
-        <div class="fld"><label for="iArea">مساحة الوحدة <i>(اختياري)</i></label><input type="number" id="iArea" inputmode="numeric" min="1" placeholder="180" dir="ltr"></div>
+        <div class="fld" id="fArea"><label for="iArea">مساحة الوحدة <i>(اختياري)</i></label><input type="number" id="iArea" inputmode="numeric" min="20" max="5000" placeholder="180" dir="ltr"><div class="msg">المساحة بين 20 و5000 م²</div></div>
         <div class="fld"><label for="iLoc">مكانها <i>(اختياري)</i></label><select id="iLoc"><option value="">اختار…</option><option>التجمع</option><option>الرحاب</option><option>مدينتي</option><option>الشروق</option><option>المعادي</option><option>مدينة نصر</option><option>مصر الجديدة</option><option>المقطم</option><option>مكان تاني في القاهرة</option><option>بره القاهرة</option></select></div>
       </div>
       <div class="fld"><label for="iNote">حابب تقولنا حاجة؟ <i>(اختياري)</i></label><textarea id="iNote" rows="2" placeholder="مثلًا: الوحدة على المحارة، وعايز أبدأ خلال شهرين"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="iWeb">Website</label><input type="text" id="iWeb" name="company_website" tabindex="-1" autocomplete="off"></div>
       <button class="cb" type="button" id="submitBtn" disabled>اختار الميعاد الأول</button>
       <p class="kf-e" id="sendErr" role="alert" hidden>الحجز ما كملش. جرّب تاني، أو كلّمنا واتساب على <bdi dir="ltr">+20 121 450 3036</bdi>.</p>
       <p class="kf-p">بياناتك بتوصل لفريق طراز بس. <a href="/privacy.html" target="_blank" style="color:inherit;text-decoration:underline;text-underline-offset:4px">سياسة الخصوصية</a></p>
@@ -328,6 +337,8 @@ main :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid
   </div>
 </footer>
 
+<div class="consent" id="consent" hidden role="dialog" aria-label="ملفات تعريف الارتباط">بنستخدم Meta Pixel عشان نقيس الإعلانات اللي بتوصل للمهتمين فعلًا. موافق؟
+  <div class="row"><button class="yes" id="cYes" type="button">موافق</button><button class="no" id="cNo" type="button">لا، شكرًا</button></div></div>
 <script>
 (()=>{const h=document.getElementById('hd'),f=document.querySelector('main > section');
 const u=()=>h.classList.toggle('solid',f.getBoundingClientRect().bottom<80);
@@ -338,10 +349,10 @@ addEventListener('scroll',u,{passive:true});u()})();
 (()=>{
 /* ===== منقول حرفيًا من صفحة الحجز الأصلية ===== */
 const OFFICE_TZ='Africa/Cairo';
-const WORK_DAYS=[6,0,1,2,3,4];          // السبت..الخميس (0=أحد)
-const SLOT_HOURS=[11,13,16,18];          // مواعيد المكالمات بتوقيت القاهرة
-const OPEN_H=10, CLOSE_H=18;
-const LEAD_DAYS=1, N_DAYS=8;             // يبدأ من بكرة، 8 أيام عمل
+const OPEN_DAYS=[6,0,1,2,3,4], OPEN_H=10, CLOSE_H=18;   // office hours, only for the «المكتب مفتوح» hint
+/* v1.4: the booking slots come ONLY from the shared backend (same /exec as consult.html). No local grid. */
+const BOOK_ENDPOINT='https://script.google.com/macros/s/AKfycbzUTKxozecwWSrBqXYURTWkBX28wEStG0wSCGaVfFAeyDNIqbRuZZX-lT2T7mLPN9Fbmw/exec'; // v1.4 on info@tiraz.pro, the SAME one as consult.html
+const SHOW_DAYS=14;   // every day the server offers (14 days ahead)
 
 const ZONES=[
  {id:'auto', label:'توقيت جهازي',      tz:null},
@@ -368,12 +379,12 @@ function tzOffsetMin(date,tz){
   return (Date.UTC(+p.year,+p.month-1,+p.day,h,+p.minute,+p.second)-date.getTime())/60000;
 }
 /* لحظة زمنية من "ساعة حائط" في منطقة معيّنة */
-function instantFrom(y,m,d,h,tz){
-  let guess=Date.UTC(y,m-1,d,h,0,0);
+function instantFrom(y,m,d,h,tz,mi=0){
+  let guess=Date.UTC(y,m-1,d,h,mi,0);
   let off=tzOffsetMin(new Date(guess),tz);
   let t=guess-off*60000;
   off=tzOffsetMin(new Date(t),tz);
-  return new Date(Date.UTC(y,m-1,d,h,0,0)-off*60000);
+  return new Date(Date.UTC(y,m-1,d,h,mi,0)-off*60000);
 }
 const fmtIn=(date,tz,opt)=>new Intl.DateTimeFormat('ar-EG',{timeZone:tz,...opt}).format(date);
 const partsIn=(date,tz)=>new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,
@@ -392,28 +403,29 @@ function dayShift(dt,tz){
   return diff>0?'+'+diff+' يوم':diff+' يوم';
 }
 
-function buildDays(){
-  const out=[], now=new Date();
-  let cur=new Date(now.getTime()+LEAD_DAYS*864e5);
-  let guard=0;
-  while(out.length<N_DAYS && guard++<40){
-    const p=partsIn(cur,OFFICE_TZ);
-    const wd=new Date(cur.toLocaleString('en-US',{timeZone:OFFICE_TZ})).getDay();
-    if(WORK_DAYS.includes(wd)){
-      const y=+p.year,m=+p.month,d=+p.day;
-      const slots=SLOT_HOURS.map(h=>instantFrom(y,m,d,h,OFFICE_TZ)).filter(dt=>dt>now);
-      if(slots.length) out.push({y,m,d,slots});
-    }
-    cur=new Date(cur.getTime()+864e5);
-  }
-  state.days=out;
-}
+/* server slot key "YYYY-MM-DDTHH:mm" (Cairo wall time) -> instant, with Cairo's offset for THAT date (DST-safe) */
+const keyDt=k=>instantFrom(+k.slice(0,4),+k.slice(5,7),+k.slice(8,10),+k.slice(11,13),OFFICE_TZ,+k.slice(14,16));
+function setSlots(list){const by={};
+  list.forEach(x=>{const d=x.slot.slice(0,10);(by[d]=by[d]||{date:d,slots:[]}).slots.push({key:x.slot,dt:keyDt(x.slot),free:!!x.free});});
+  state.days=Object.values(by).sort((a,b)=>a.date<b.date?-1:1).filter(d=>d.slots.length).slice(0,SHOW_DAYS);}
 
 /* ===== الواجهة الجديدة ===== */
 const LIVE=/(^|\.)tiraz\.pro$/.test(location.hostname); // النموذج ما بيبعتش بيانات للشيت الحقيقي
 const CALC_URL='/calculator.html';
 const STYLE={"neoclassic": "نيو كلاسيك", "modern-classic-mix": "مودرن كلاسيك", "classic": "كلاسيك", "oriental-luxury": "شرقي فاخر", "art-deco": "آرت ديكو", "contemporary": "معاصر", "modern": "مودرن", "minimal": "مينيمال", "scandinavian": "إسكندنافي", "japandi": "جاباندي", "wabi-sabi": "وابي سابي", "bohemian": "بوهيمي", "coastal": "ساحلي", "industrial": "إندستريال", "mid-century": "ميد سنشري", "mediterranean": "متوسطي"};
-const send=(u,payload)=>LIVE?fetch(u,{method:'POST',body:JSON.stringify(payload)}):(window.__payload=payload,$('demo').hidden=false,Promise.resolve({json:async()=>({ok:true})}));
+const Q=new URLSearchParams(location.search);
+const EP=LIVE?BOOK_ENDPOINT:(/^http:\/\/127\.0\.0\.1:\d+\/exec$/.test(Q.get('ep')||'')?Q.get('ep'):''); // local test only: ?ep=http://127.0.0.1:PORT/exec (a mock)
+const DEMO=!LIVE&&!EP;   // local preview without a mock: a fake reply, nothing is sent
+const SLOTS_EP=EP||(!LIVE&&Q.get('real')==='slots'?BOOK_ENDPOINT:''); // local ?real=slots: REAL slots, GET only; bookings stay demo
+const W=ms=>new Promise(r=>setTimeout(r,ms));
+function demoSlots(){const out=[],now=new Date();for(let i=0,c=0;c<10&&i<20;i++){const x=new Date(now.getTime()+i*864e5),k=ymdIn(x,OFFICE_TZ),wd=new Date(Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10))).getUTCDay();if(wd===5)continue;c++;
+  for(const h of[11,12,13,16,17,18]){const key=k+'T'+String(h).padStart(2,'0')+':00';if(keyDt(key)>now)out.push({slot:key,free:(h+c)%5!==0});}}return{ok:true,slots:out};}
+async function getSlots(){if(!SLOTS_EP)return demoSlots();const ac=new AbortController(),t=setTimeout(()=>ac.abort(),10000);
+  try{const r=await fetch(SLOTS_EP+'?action=slots&days=14',{signal:ac.signal});return await r.json();}finally{clearTimeout(t);}}
+async function post(payload){if(DEMO){window.__payload=payload;$('demo').hidden=false;await W(700);const n=payload.name||'';
+    return n.startsWith('TAKEN')?{ok:false,err:'slot_taken',next:state.days.flatMap(d=>d.slots).filter(x=>x.free&&x.key!==payload.slot_cairo).slice(0,3).map(x=>x.key)}:n.startsWith('FAIL')?{ok:false,err:'server'}:{ok:true,ref:'TZ-L-DEMO',slot:payload.slot_cairo,meet_link:null};}
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
+  try{const r=await fetch(EP,{method:'POST',body:JSON.stringify(payload),signal:ac.signal});return await r.json();}finally{clearTimeout(t);}}  // no Content-Type: no CORS preflight
 const lat=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>clamp((p-a)/(b-a));
 const show=(dt,tz,opt)=>new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:tz,...opt}).format(dt),T={hour:'numeric',minute:'2-digit',hour12:true},D={weekday:'long',day:'numeric',month:'long'};
@@ -423,30 +435,39 @@ const hourIn=(dt,tz)=>{const m=dt.getTime()/60000+tzOffsetMin(dt,tz);return((m%1
 const now0=new Date(),same=tzOffsetMin(now0,DEVICE_TZ)===tzOffsetMin(now0,OFFICE_TZ);$('hMe').hidden=same;
 function tick(){const n=new Date(),o={hour:'2-digit',minute:'2-digit',hour12:false};$('cMe').textContent=show(n,DEVICE_TZ,o);$('cCai').textContent=show(n,OFFICE_TZ,o);
   const h=hourIn(n,OFFICE_TZ),wd=new Date(n.toLocaleString('en-US',{timeZone:OFFICE_TZ})).getDay();
-  $('callHint').textContent=WORK_DAYS.includes(wd)&&h>=OPEN_H&&h<CLOSE_H?'المكتب مفتوح دلوقتي.':'المكتب مقفول دلوقتي. ابعت واتساب ونرتّب ميعاد.'}
+  $('callHint').textContent=OPEN_DAYS.includes(wd)&&h>=OPEN_H&&h<CLOSE_H?'المكتب مفتوح دلوقتي.':'المكتب مقفول دلوقتي. ابعت واتساب ونرتّب ميعاد.'}
 tick();setInterval(tick,20000);
 
 /* المواعيد */
-buildDays();state.dayIdx=state.days.length?0:null;
+state.days=[];state.dayIdx=null;let slotsErr=false,slotsLoading=true;
 $('zone').innerHTML=ZONES.map(z=>`<option value="${z.id}">${z.label}</option>`).join('');
 const SUN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19"/></svg>',MOON='<svg viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500Z"/></svg>';
 const HRS=[[0,'12 بالليل'],[6,'6 الصبح'],[12,'12 الضهر'],[18,'6 المغرب']];
-function renderAll(){const tz=activeTZ(),day=state.days[state.dayIdx],done=state.slotIdx!==null&&day;
-  $('days').innerHTML=state.days.map((d,i)=>{const x=d.slots[0];return`<button type="button" data-d="${i}" class="${i===state.dayIdx?'on':''}" aria-pressed="${i===state.dayIdx}"><small>${show(x,tz,{weekday:'long'})}</small><b>${show(x,tz,{day:'numeric'})}</b><small>${show(x,tz,{month:'long'})}</small></button>`}).join('');
-  $('band').innerHTML=HRS.map(([h,t])=>`<i style="right:${h/24*100}%">${t}</i>`).join('')+(day?day.slots.map((x,i)=>`<button type="button" tabindex="-1" data-s="${i}" class="${i===state.slotIdx?'on':''}" style="right:${hourIn(x,tz)/24*100}%;margin-right:-22px"></button>`).join(''):'');
-  $('slots').innerHTML=day?day.slots.map((x,i)=>{const h=hourIn(x,tz),sh=dayShift(x,tz);return`<button type="button" data-s="${i}" class="${i===state.slotIdx?'on':''}" aria-pressed="${i===state.slotIdx}"><b>${show(x,tz,T)}${h>=6&&h<18?SUN:MOON}</b><small>${tz===OFFICE_TZ?'بتوقيت القاهرة':sh?show(x,tz,{weekday:'long'})+' عندك':'القاهرة '+show(x,OFFICE_TZ,T)}</small></button>`}).join(''):'';
+const WA_BOOK=()=>'https://wa.me/201214503036?text='+encodeURIComponent('أهلًا طراز، عايز أحجز استشارة هندسية 20 دقيقة. ممكن تقولولي المواعيد المتاحة؟');
+function renderAll(){const tz=activeTZ(),day=state.days[state.dayIdx],done=state.slotIdx!==null&&day&&day.slots[state.slotIdx]&&day.slots[state.slotIdx].free;
+  if(slotsLoading||slotsErr||!state.days.length){$('days').innerHTML='';$('band').innerHTML='';
+    $('slots').innerHTML=slotsLoading?'<p class="k-st">بنجيب المواعيد المتاحة…</p>':`<p class="k-st">${slotsErr?'مش قادرين نجيب المواعيد دلوقتي.':'مفيش مواعيد فاضية الأسبوعين دول.'} احجز معانا على واتساب ونحدد ميعاد يناسبك. <a href="${WA_BOOK()}" target="_blank" rel="noopener">احجز على واتساب</a></p>`;
+    const b=$('submitBtn');b.disabled=true;b.textContent=slotsLoading?'لحظة…':'احجز على واتساب';$('when').innerHTML='<b>بياناتك</b><small>اختار اليوم والساعة، وهيظهروا هنا.</small>';return;}
+  $('days').innerHTML=state.days.map((d,i)=>{const x=d.slots[0].dt,full=!d.slots.some(s=>s.free);return`<button type="button" data-d="${i}" class="${i===state.dayIdx?'on':''}${full?' full':''}" aria-pressed="${i===state.dayIdx}"${full?' aria-label="يوم مكتمل"':''}><small>${show(x,tz,{weekday:'long'})}</small><b>${show(x,tz,{day:'numeric'})}</b><small>${full?'مكتمل':show(x,tz,{month:'long'})}</small></button>`}).join('');
+  $('band').innerHTML=HRS.map(([h,t])=>`<i style="right:${h/24*100}%">${t}</i>`).join('')+(day?day.slots.map((x,i)=>x.free?`<button type="button" tabindex="-1" data-s="${i}" class="${i===state.slotIdx?'on':''}" style="right:${hourIn(x.dt,tz)/24*100}%;margin-right:-22px"></button>`:'').join(''):'');
+  $('slots').innerHTML=day?day.slots.map((s,i)=>{const x=s.dt,h=hourIn(x,tz),sh=dayShift(x,tz);return`<button type="button" data-s="${i}" class="${i===state.slotIdx?'on':''}${s.free?'':' bk'}" aria-pressed="${i===state.slotIdx}"${s.free?'':' disabled'}><b>${show(x,tz,T)}${h>=6&&h<18?SUN:MOON}</b><small>${s.free?(tz===OFFICE_TZ?'بتوقيت القاهرة':sh?show(x,tz,{weekday:'long'})+' عندك':'القاهرة '+show(x,OFFICE_TZ,T)):'محجوز'}</small></button>`}).join(''):'';
   const b=$('submitBtn');b.disabled=!done;b.textContent=done?'أكّد الحجز':'اختار الميعاد الأول';
-  if(done){const x=day.slots[state.slotIdx],sh=dayShift(x,tz);
+  if(done){const x=day.slots[state.slotIdx].dt,sh=dayShift(x,tz);
     $('when').innerHTML=`<b>${show(x,tz,D)}، ${show(x,tz,T)}</b><small>${tz===OFFICE_TZ?'بتوقيت القاهرة':'بتوقيتك. في القاهرة: '+show(x,OFFICE_TZ,{weekday:'long',...T})}${sh?'<span class="wn">خد بالك: اليوم عندك غير اليوم في القاهرة.</span>':''}</small>`}
   else $('when').innerHTML='<b>بياناتك</b><small>اختار اليوم والساعة، وهيظهروا هنا.</small>'}
 const askTime=()=>$('askTime').href='https://wa.me/201214503036?text='+encodeURIComponent('أهلًا طراز، عايز أحجز استشارة هندسية في ميعاد بره المواعيد الرسمية.\nأنا في: '+$('zone').selectedOptions[0].textContent+'\nالوقت اللي يناسبني بتوقيتي: ');
 $('zone').onchange=e=>{state.zone=e.target.value;renderAll();askTime()};
 $('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const l=$('days').scrollLeft;state.dayIdx=+b.dataset.d;state.slotIdx=null;renderAll();$('days').scrollLeft=l;$('days').children[state.dayIdx].focus({preventScroll:true})};
-const pick=e=>{const b=e.target.closest('button');if(!b)return;state.slotIdx=+b.dataset.s;const l=$('days').scrollLeft;renderAll();$('days').scrollLeft=l;$('slots').children[state.slotIdx].focus({preventScroll:true})};
+const pick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;state.slotIdx=+b.dataset.s;bookStart();$('slotMsg').hidden=true;const l=$('days').scrollLeft;renderAll();$('days').scrollLeft=l;$('slots').children[state.slotIdx].focus({preventScroll:true})};
 $('slots').onclick=$('band').onclick=pick;renderAll();askTime();
+function pickKey(k){for(let i=0;i<state.days.length;i++){const j=state.days[i].slots.findIndex(s=>s.key===k&&s.free);if(j>=0){state.dayIdx=i;state.slotIdx=j;return true;}}return false;}
+async function loadSlots(keep){slotsLoading=!keep;if(!keep)renderAll();const k=keep&&state.days[state.dayIdx]&&state.days[state.dayIdx].slots[state.slotIdx]?state.days[state.dayIdx].slots[state.slotIdx].key:null;
+  try{const j=await getSlots();if(!j||!j.ok||!Array.isArray(j.slots))throw 0;setSlots(j.slots);slotsErr=false;}catch(e){slotsErr=true;state.days=[];}
+  slotsLoading=false;state.slotIdx=null;state.dayIdx=state.days.length?Math.max(0,state.days.findIndex(d=>d.slots.some(s=>s.free))):null;if(k)pickKey(k);renderAll();}
+loadSlots();
 
 /* جاي من الحاسبة أو من اختبار الطراز: نفس بيانات calcEstimate والملاحظة القديمة */
-const Q=new URLSearchParams(location.search),nf=x=>new Intl.NumberFormat('en-US').format(x),pre=[];
+const nf=x=>new Intl.NumberFormat('en-US').format(x),pre=[];
 const calcCtx=(()=>{if(Q.get('from')!=='calc')return null;
   const a=+Q.get('a')||null,t=+Q.get('t')||0,n=+Q.get('n')||0,s=Q.get('s')||'';if(a)$('iArea').value=a;
   const back=new URLSearchParams();for(const k of['v','a','s','baths','doors','kitchen','wardrobe','condition'])if(Q.get(k))back.set(k,Q.get(k));
@@ -457,46 +478,77 @@ const sty=STYLE[Q.get('style')];
 if(sty){pre.push('طرازه في اختبار الموقع: '+sty+'.');$('ctx').insertAdjacentHTML('beforeend',`<div><span>طرازك معاك: <b>${sty}</b></span><a href="/gallery.html?style=${Q.get('style')}#sg">شوفه</a></div>`)}
 $('ctx').hidden=!pre.length;
 const fullNote=()=>[...pre,$('iNote').value.trim()].filter(Boolean).join('\n')||null;
+/* ===== Meta Pixel: same dataset + consent gate as consult.html. Nothing loads before «موافق» ===== */
+const PIXEL_ID='3821882021299313',CONSENT_KEY='tiraz_consent';let pixelOn=false;
+function loadPixel(){if(!PIXEL_ID||pixelOn)return;pixelOn=true;
+  if(!LIVE){window.__fbqLog=[];window.fbq=(...a)=>{window.__fbqLog.push(a);console.log('[pixel stub, nothing sent]',...a);};fbq('init',PIXEL_ID);fbq('track','PageView');return;}
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',PIXEL_ID);fbq('track','PageView');}
+function track(ev,data){if(!pixelOn||!window.fbq)return; // never name, phone, email or notes
+  if(ev==='lead'){fbq('track','Lead',data||{});fbq('track','Schedule',data||{});}else if(ev==='wa')fbq('track','Contact',data||{});else fbq('trackCustom','tz_'+ev,data||{});}
+let started=false;function bookStart(){if(started)return;started=true;track('book_start',{src:'contact',ad:Q.get('ad')||'',utm_campaign:Q.get('utm_campaign')||''});}
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a)return;
+  track('wa',{where:a.closest('#book')?'booking':(a.closest('section')||{}).id||'page',src:'contact',ad:Q.get('ad')||'',utm_campaign:Q.get('utm_campaign')||''});},true);
+(()=>{const c=$('consent'),v=(()=>{try{return localStorage.getItem(CONSENT_KEY)}catch(e){return null}})();
+  if(PIXEL_ID&&!v)c.hidden=false;if(v==='yes')loadPixel();
+  $('cYes').onclick=()=>{try{localStorage.setItem(CONSENT_KEY,'yes');}catch(e){}c.hidden=true;loadPixel();};
+  $('cNo').onclick=()=>{try{localStorage.setItem(CONSENT_KEY,'no');}catch(e){}c.hidden=true;};})();
 
+
+let sid=null,booked=false;const T0=performance.now();
+const uuid=()=>{try{return crypto.randomUUID()}catch(e){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)}};
+const clip=(v,n)=>v==null||v===''?undefined:String(v).slice(0,n);
+const areaBand=a=>!a?'':a<100?'lt100':a<150?'100-150':a<200?'150-200':a<300?'200-300':'gt300';
+function waFallback(msg,payload){const x=payload&&state.days[state.dayIdx]&&state.days[state.dayIdx].slots[state.slotIdx];
+  const t='أهلًا طراز، كنت بحجز استشارة 20 دقيقة من الموقع والحجز ما كملش.'+(payload?'\nالاسم: '+payload.name+(x?'\nالميعاد: '+show(x.dt,OFFICE_TZ,D)+'، '+show(x.dt,OFFICE_TZ,T)+' بتوقيت القاهرة':''):'')+'\nممكن نأكد الميعاد هنا؟';
+  $('sendErr').innerHTML=`${msg} <a href="https://wa.me/201214503036?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">أكّد على واتساب</a>`;$('sendErr').hidden=false;}
+function fieldErr(f){const m={name:'fName',phone:'fPhone',area:'fArea'}[f];if(!m)return false;$(m).classList.add('err');const i=$(m).querySelector('input');i&&i.focus();return true;}
 $('submitBtn').onclick = async () => {
   const nm=$('iName').value.trim(), ph=$('iPhone').value.trim();
-  let ok=true;
+  let ok=true;['fName','fPhone','fArea'].forEach(x=>$(x).classList.remove('err'));
   $('fName').classList.toggle('err',!nm); if(!nm) ok=false;
-  const valid=/^\+?\d[\d\s-]{7,}$/.test(ph);
+  const valid=/^\+?[\d\u0660-\u0669][\d\u0660-\u0669\s-]{7,}$/.test(ph);
   $('fPhone').classList.toggle('err',!valid); if(!valid) ok=false;
-  if(!ok){document.querySelector('.kf .err input').focus();return}$('sendErr').hidden=true;
-  const tz=activeTZ(), dt=state.days[state.dayIdx].slots[state.slotIdx];
+  const ar=$('iArea').value?+$('iArea').value:null;if(ar!==null&&(ar<20||ar>5000)){$('fArea').classList.add('err');ok=false;}
+  if(!ok){document.querySelector('.kf .err input').focus();return}$('sendErr').hidden=true;$('slotMsg').hidden=true;
+  const tz=activeTZ(), s=state.days[state.dayIdx].slots[state.slotIdx], dt=s.dt;
+  if(!sid)sid=uuid();
   const payload={
-    name:nm, phone:ph, area:$('iArea').value||null, unitLocation:$('iLoc').value||null,
-    note:fullNote(),
-    clientTZ:tz, slotISO:dt.toISOString(),
-    slotLocal:fmtIn(dt,tz,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true}),
-    slotCairo:fmtIn(dt,OFFICE_TZ,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true}),
-    calcEstimate:calcCtx||null,
-    source:calcCtx?'contact-page · from-calculator':'contact-page', ts:new Date().toISOString()
+    name:nm, phone:ph, slot_cairo:s.key, client_tz:clip(tz,60),
+    slot_client:clip(fmtIn(dt,tz,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true}),60),
+    area:ar||undefined, location:clip($('iLoc').value,100), notes:clip(fullNote(),1000),
+    src:calcCtx?'contact-calculator':'contact', style_tag:clip(Q.get('style'),40),
+    utm_source:clip(Q.get('utm_source'),100), utm_medium:clip(Q.get('utm_medium'),100), utm_campaign:clip(Q.get('utm_campaign'),150), utm_content:clip(Q.get('utm_content'),150), utm_term:clip(Q.get('utm_term'),150),
+    ad_id:clip(Q.get('ad')||Q.get('ad_id'),100), fbclid:clip(Q.get('fbclid'),300), page_url:clip(location.href,500), referrer:clip(document.referrer,500), lang:'ar',
+    t_ms:Math.round(performance.now()-T0), sid, company_website:$('iWeb').value
   };
-  const TIRAZ_EP = 'https://script.google.com/macros/s/AKfycbz7JPS-ORAdT6NRn3fAoqO_FoBED1smRaWedjaMSRz9Ewg3vuky12hFiBl4rTgtJLUUrg/exec';
-const _btn = $('submitBtn'), _txt = _btn.textContent;
-_btn.disabled = true; _btn.textContent = 'جاري الإرسال…';
-try {
-  const res = await send(TIRAZ_EP, payload);
-  const out = await res.json();
-  if (!out.ok) throw new Error(out.error || 'failed');
-} catch (err) {
-  _btn.disabled = false; _btn.textContent = _txt;
-  $('sendErr').hidden=false;
-  return;
-}
+  const _btn=$('submitBtn'),_txt=_btn.textContent;_btn.disabled=true;_btn.textContent='جاري الإرسال…';
+  let out=null;
+  for(let a=0;a<2&&!out;a++){try{const j=await post(payload);if(j&&(j.ok||['slot_taken','slot_invalid','required','invalid'].includes(j.err||j.error)))out=j;}catch(e){}if(!out&&a===0)await W(1200);} // one retry, same sid
+  _btn.disabled=false;_btn.textContent=_txt;
+  if(!out){waFallback('الموعد غير محجوز بعد. جرّب تاني، أو ابعتلنا على واتساب ونأكده معاك.',payload);return}
+  const err=out.err||out.error;
+  if(err==='slot_taken'||err==='slot_invalid'||(err&&out.field==='slot_cairo')){sid=null;
+    const nx=(out.next||[]).slice(0,3);await loadSlots(false);
+    $('slotMsg').innerHTML=`<b>${err==='slot_taken'?'الموعد ده اتحجز للتو.':'الموعد ده مش متاح.'}</b> اختار ميعاد تاني${nx.length?':':'.'} ${nx.map(k=>`<button type="button" data-k="${k}">${show(keyDt(k),activeTZ(),{weekday:'long'})}، ${show(keyDt(k),activeTZ(),T)}</button>`).join('')}`;
+    $('slotMsg').hidden=false;$('slotMsg').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(err){if(!fieldErr(out.field))waFallback('راجع البيانات وجرّب تاني، أو أكّد على واتساب.',payload);return}
+  if(typeof out.ref!=='string'||!out.ref){waFallback('الموعد غير محجوز بعد. ابعتلنا على واتساب ونأكده معاك.',payload);return}  // ref:null = not booked
+  booked=true;sid=null;
+  const meet=typeof out.meet_link==='string'&&/^https:\/\/meet\.google\.com\//.test(out.meet_link)?out.meet_link:null;
   $('doneCard').innerHTML=`
+    <div class="r"><span>رقم الحجز</span><span dir="ltr">${esc(out.ref)}</span></div>
     <div class="r"><span>الاسم</span><span>${esc(nm)}</span></div>
-    <div class="r"><span>الموعد بتوقيتك</span><span>${lat(payload.slotLocal)}</span></div>
-    <div class="r"><span>بتوقيت القاهرة</span><span>${lat(payload.slotCairo)}</span></div>
-    <div class="r"><span>المدة</span><span>20 دقيقة</span></div>`;
+    <div class="r"><span>الموعد بتوقيتك</span><span>${lat(payload.slot_client||'')}</span></div>
+    <div class="r"><span>بتوقيت القاهرة</span><span>${lat(fmtIn(dt,OFFICE_TZ,{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit',hour12:true}))}</span></div>
+    <div class="r"><span>المدة</span><span>20 دقيقة</span></div>
+    <div class="r"><span>رابط الاجتماع</span><span>${meet?`<a href="${esc(meet)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">افتح رابط Google Meet</a>`:'سيصلك رابط الاجتماع على واتساب قبل الموعد'}</span></div>`;
   $('bookFlow').hidden=$('bkH').hidden=true;$('doneView').hidden=false;$('doneH').focus({preventScroll:true});$('book').scrollIntoView({behavior:'smooth'});
-  
+  track('lead',{unit_state:'',area_band:areaBand(ar),ad:Q.get('ad')||'',utm_campaign:Q.get('utm_campaign')||''});
 };
+$('slotMsg').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;if(pickKey(b.dataset.k)){renderAll();$('slotMsg').hidden=true;$('when').scrollIntoView({block:'center',behavior:'smooth'});}};
 
-$('againBtn').onclick=()=>{state.slotIdx=null;$('bookFlow').hidden=$('bkH').hidden=false;$('doneView').hidden=true;renderAll();$('book').scrollIntoView({behavior:'smooth'})};
+$('againBtn').onclick=()=>{state.slotIdx=null;$('bookFlow').hidden=$('bkH').hidden=false;$('doneView').hidden=true;loadSlots();$('book').scrollIntoView({behavior:'smooth'})};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('goBook').onclick=()=>$('book').scrollIntoView({behavior:calm?'auto':'smooth'});
 
